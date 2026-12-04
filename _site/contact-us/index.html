@@ -306,6 +306,14 @@ html :where(.is-position-sticky){
 	<link href="https://fonts.googleapis.com/css2?family=Prata:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 	<link rel="stylesheet" href="../assets/css/owl.carousel.min.css"/>
 
+	<!-- GA4 (G-RS8JQ4EFNP). Page views stay on GTM; this tag sends generate_lead. -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-RS8JQ4EFNP"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-RS8JQ4EFNP', { send_page_view: false });
+	</script>
 	<!-- Added GTM ID:GTM-545PXFSX - 12/11/2025 -->
 	<!-- Google Tag Manager -->
 	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -720,6 +728,10 @@ html :where(.is-position-sticky){
       // Show popup
       const popup = document.getElementById("successPopup");
       popup.classList.add("show");
+      // One generate_lead when the success popup shows. body has no PII in the event.
+      if (window.OctaloopLeadSource && typeof window.OctaloopLeadSource.trackGenerateLead === 'function') {
+        window.OctaloopLeadSource.trackGenerateLead(body);
+      }
 
       // Reset form
       form.reset();

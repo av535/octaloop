@@ -1203,6 +1203,10 @@
       // Show popup
       const popup = document.getElementById("successPopup");
       popup.classList.add("show");
+      // One generate_lead when the success popup shows. body has no PII in the event.
+      if (window.OctaloopLeadSource && typeof window.OctaloopLeadSource.trackGenerateLead === 'function') {
+        window.OctaloopLeadSource.trackGenerateLead(body);
+      }
 
       // Reset form
       form.reset();

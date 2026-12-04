@@ -35,6 +35,18 @@ New keys, appended on every submit:
 
 First touch is stored in `localStorage` (`octaloop_lead_first`) and cookie `octaloop_ft` (90 days, `Path=/`, `SameSite=Lax`). It is not overwritten. Last touch uses `octaloop_lead_last` / `octaloop_lt` and updates only when the URL has a UTM parameter.
 
+## GA4 generate_lead
+
+When the contact form's success popup is shown, the page sends one GA4 event through `gtag` to `G-RS8JQ4EFNP`:
+
+`gtag('event', 'generate_lead', { form_id, service, budget, lead_source, lead_medium, lead_campaign, landing_page, referrer })`
+
+`form_id` is `gtmForm`. `service` and `budget` are the selected form values. `lead_source`, `lead_medium`, and `lead_campaign` are the first-touch `utm_source`, `utm_medium`, and `utm_campaign`. `landing_page` and `referrer` are the first-touch landing URL and referrer (`direct` when the browser had none). The event does not include the name, email, phone, company, website, or message.
+
+`/contact-us/` loads gtag for `G-RS8JQ4EFNP` with `send_page_view: false`, so this does not add a second page view next to Google Tag Manager. If `gtag` is missing, the submit still succeeds and the event is skipped. The services page has the same call in its copy of `handleFormSubmit`. The call runs once, at the success popup, which is the form's existing success signal. The Apps Script POST is started before that popup and is not awaited, because the browser often cannot read that cross-origin response.
+
+In GA4 Admin, open the property for `G-RS8JQ4EFNP`, go to Admin → Events (or Admin → Key events), and mark `generate_lead` as a key event if it is not one already. GA4 often treats this recommended event as a key event automatically. Confirm the star is on so it is available in advertising and key-event reports.
+
 ## What Anupam has to do
 
 1. Open the Google Sheet that receives these leads. In row 1, **to the right of the existing columns**, add these headers in this order:

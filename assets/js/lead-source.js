@@ -133,9 +133,26 @@
     return values;
   }
 
+  // GA4 generate_lead. Only the listed params are sent: no name, email, phone, or message.
+  function trackGenerateLead(details) {
+    if (typeof gtag !== 'function') return;
+    var d = details || {};
+    gtag('event', 'generate_lead', {
+      form_id: 'gtmForm',
+      service: d.service || '',
+      budget: d.budget || '',
+      lead_source: d.utm_source || '',
+      lead_medium: d.utm_medium || '',
+      lead_campaign: d.utm_campaign || '',
+      landing_page: d.landing_page || '',
+      referrer: d.referrer || 'direct'
+    });
+  }
+
   window.OctaloopLeadSource = {
     fields: fields,
-    fill: fill
+    fill: fill,
+    trackGenerateLead: trackGenerateLead
   };
 
   capture();
