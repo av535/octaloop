@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/ibt25-metamorphosis", "destination": "/past-events/", "statusCode": 301 },
+    { "source": "/ibt25-metamorphosis/", "destination": "/past-events/", "statusCode": 301 },
+    { "source": "/metamorphosis2022", "destination": "/past-events/", "statusCode": 301 },
+    { "source": "/metamorphosis2022/", "destination": "/past-events/", "statusCode": 301 },
+    { "source": "/case-studies/india-blockchain-tour", "destination": "/past-events/", "statusCode": 301 },
+    { "source": "/case-studies/india-blockchain-tour/", "destination": "/past-events/", "statusCode": 301 }
+  ]
+}
