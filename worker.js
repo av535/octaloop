@@ -49,6 +49,21 @@ export default {
       return Response.redirect(dest.toString(), 301);
     }
 
+    // Retired event and case-study URLs. Keep these out of the sitemap.
+    const pastEventRedirects = {
+      '/ibt25-metamorphosis': true,
+      '/ibt25-metamorphosis/': true,
+      '/metamorphosis2022': true,
+      '/metamorphosis2022/': true,
+      '/case-studies/india-blockchain-tour': true,
+      '/case-studies/india-blockchain-tour/': true,
+    };
+    if (pastEventRedirects[url.pathname]) {
+      const dest = new URL('/past-events/', url);
+      dest.search = url.search;
+      return Response.redirect(dest.toString(), 301);
+    }
+
     let res;
     try {
       res = await env.ASSETS.fetch(request);
