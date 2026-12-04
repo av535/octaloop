@@ -2185,6 +2185,8 @@
       .aeo-dash-tab{background:#111;border:1px solid rgba(255,255,255,.08);border-top:3px solid #ffb001;border-radius:12px;padding:16px 18px}
       .aeo-dash-tab h3{font-size:15px;font-weight:700;color:#fff;margin:0 0 5px}
       .aeo-dash-tab p{font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.65);margin:0}
+      .aeo-dash-gallery{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start;margin-top:28px}
+      @media(max-width:960px){.aeo-dash-gallery{grid-template-columns:1fr}}
       .aeo-dash-note{max-width:820px;margin:34px auto 0;border:1px solid rgba(255,176,1,.4);border-radius:14px;padding:18px 22px;text-align:center;font-size:15px;line-height:1.6;color:rgba(255,255,255,.85)}
       .aeo-dash-note strong{color:#ffb001}
       .aeo-dash-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
@@ -2207,8 +2209,8 @@
           </div>
           <div>
             <figure class="aeo-dash-shot">
-              <img src="/assets/images/aeo/aeo-client-portal-login.png" alt="Octaloop client portal login screen on desktop — log in to see your AEO and PR results and download reports" width="780" height="670" loading="lazy">
-              <figcaption>The Octaloop client portal login. Your dashboard sits behind this, with four tabs — Progress, On-site, Trends, and PR &amp; Reports — and the full work log. Screenshots show the portal's own screens; no client data is pictured.</figcaption>
+              <a href="/assets/images/aeo/aeo-demo-progress.png" target="_blank" rel="noopener" aria-label="Open full-size demo dashboard screenshot"><img src="/assets/images/aeo/aeo-demo-progress.png" alt="Demo Client dashboard, Progress tab: Day 0 to Week 4 selector with cited, mentioned, AI-referral visits and PR placements compared with Day 0" width="2302" height="668" loading="lazy"></a>
+              <figcaption><strong style="color:#ffb001">Demo data.</strong> The Demo Client on our testing portal — a sample client, not a real customer — shown so you can see exactly what you would track: progress against Day 0, week by week. Click any screenshot to enlarge it.</figcaption>
             </figure>
             <div class="aeo-dash-tabs">
               <div class="aeo-dash-tab"><h3>Progress</h3><p>Day 0 to this week: mention and citation movement per tracked question, plus what we did that week.</p></div>
@@ -2217,6 +2219,17 @@
               <div class="aeo-dash-tab"><h3>PR &amp; Reports</h3><p>Every placement (publication, date, status, link) and every report, ready to download.</p></div>
             </div>
           </div>
+        </div>
+
+        <div class="aeo-dash-gallery">
+          <figure class="aeo-dash-shot">
+            <a href="/assets/images/aeo/aeo-demo-question-stats.png" target="_blank" rel="noopener" aria-label="Open full-size demo dashboard screenshot"><img src="/assets/images/aeo/aeo-demo-question-stats.png" alt="Demo Client dashboard: mention rate, citation rate, questions cited, placements and AI-referral sessions versus Day 0, with a question-by-question table by engine" width="2248" height="1474" loading="lazy"></a>
+            <figcaption><strong style="color:#ffb001">Demo data.</strong> Every tracked question, by engine: mentioned, cited, position, and what is new this week — measured against Day 0.</figcaption>
+          </figure>
+          <figure class="aeo-dash-shot">
+            <a href="/assets/images/aeo/aeo-demo-week-work.png" target="_blank" rel="noopener" aria-label="Open full-size demo dashboard screenshot"><img src="/assets/images/aeo/aeo-demo-week-work.png" alt="Demo Client dashboard work log for Week 4: outreach, prompts audited, pages fixed and placements won, each marked done or in progress" width="2204" height="622" loading="lazy"></a>
+            <figcaption><strong style="color:#ffb001">Demo data.</strong> The weekly work log: outreach, prompts audited, pages fixed and placements won — each item marked done or in progress.</figcaption>
+          </figure>
         </div>
         <div class="aeo-dash-note"><strong>What this does not promise:</strong> AI citations. Nobody controls what ChatGPT or Perplexity says, and we will not guarantee them. What we can show you — any day you log in — is the work done, the placements landed, and how your prompts have moved since Day 0. <a href="/pricing/" style="color:#ffb001;text-decoration:underline">See pricing</a></div>
         <div class="aeo-dash-cta"><a href="/contact-us/">Start with a Day 0 baseline</a><a class="ghost" href="/portal/login" rel="nofollow">Client login</a></div>
