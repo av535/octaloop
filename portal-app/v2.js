@@ -54,12 +54,13 @@ export const V2_CSS = `
 .co small{color:var(--mut);display:block;font-size:12px}.co b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:30px;line-height:1.1}
 .note{font-size:13px;color:var(--mut)}
 @media(max-width:760px){.kpis.k6{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.callouts{grid-template-columns:1fr 1fr}
+ .tabs{gap:2px}.tabs a{padding:10px 8px}
  .tle{grid-template-columns:1fr}.tl{padding-left:16px}.tlw::before{left:-24px}}
 `;
 
 export function tabsBar(base, tab) {
   const t = (k, l) => `<a class="${tab === k ? 'on' : ''}" href="${base}${base.includes('?') ? '&' : '?'}tab=${k}">${l}</a>`;
-  return `<nav class="tabs">${t('progress', 'Progress')}${t('trends', 'Trends')}${t('pr', 'PR &amp; Reports')}</nav>`;
+  return `<nav class="tabs" aria-label="Dashboard sections">${t('progress', 'Progress')}${t('onsite', 'On-site')}${t('trends', 'Trends')}${t('pr', 'PR &amp; Reports')}</nav>`;
 }
 
 function deltaTag(cur, prev, suf = '', lowerIsBetter = false) {

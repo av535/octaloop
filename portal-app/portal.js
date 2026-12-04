@@ -2,6 +2,7 @@
 // Mounted at /portal/ by worker.js. Requires env.PORTAL_DB (D1) and env.PORTAL_FILES (KV).
 
 import { SHOW_CLIENT_LEADS, progressView, PROGRESS_CSS, loadV2, V2_CSS, tabsBar, outcomesKpis, outcomesTable, worklogView, trendsView, adminV2Sections, adminV2Post } from './v2.js';
+import { loadOnsite, onsiteView, ONSITE_CSS, adminOnsiteSection, adminOnsitePost, clientOnsiteStatus } from './onsite.js';
 
 const BASE = '/portal';
 const SESSION_COOKIE = '__Host-octaloop_portal';
@@ -155,7 +156,7 @@ details summary{cursor:pointer;color:var(--g);font-weight:700}
 @media(max-width:760px){h1{font-size:34px}.kpis{grid-template-columns:1fr 1fr}.wrap{padding:20px 14px 50px}.top{padding:12px 14px}
  .tbl.stack thead{display:none}.tbl.stack tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.tbl.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 2px}
  .tbl.stack td::before{content:attr(data-l);color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em;flex:0 0 40%}}
-${V2_CSS}${PROGRESS_CSS}</style></head><body>
+${V2_CSS}${PROGRESS_CSS}${ONSITE_CSS}</style></head><body>
 ${opts.demo ? '<div class="demo">DEMO DATA — this is a sample client for testing, not a real customer</div>' : ''}
 <header class="top"><a class="brand" href="${BASE}/"><img src="/assets/images/wp-content/themes/octaloop/assets/images/Logo-white.png" alt="Octaloop"><span>Client portal</span></a>${nav}</header>
 ${opts.adminBar || ''}
@@ -192,7 +193,7 @@ async function clientData(env, cid) {
 }
 const fmtSize = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
 
-function dashboardBody(client, d, v, tab, base) {
+function dashboardBody(client, d, v, tab, base, extra = {}) {
   const total = d.aeo.length, men = d.aeo.filter((r) => r.mentioned).length, cit = d.aeo.filter((r) => r.cited).length;
   const live = d.pr.filter((r) => r.status === 'Live').length;
   const pct = (a) => total ? Math.round((a / total) * 100) + '%' : '—';
@@ -209,6 +210,9 @@ function dashboardBody(client, d, v, tab, base) {
     <td data-l=""><a class="btn sm" href="${BASE}/reports/${r.id}/download">Download</a></td></tr>`).join('');
   const head = `<div class="eb">Client dashboard</div><h1>${esc(client.name)}</h1>${tabsBar(base, tab)}`;
   if (tab === 'progress') return head + progressView(esc, v, v.prompts || {}, base, v.period);
+  if (tab === 'onsite') return head + onsiteView(esc, v.onsite, base, {
+    sort: v.onsiteSort, csrf: extra.csrf || '', action: (id) => `${BASE}/dashboard/onsite/${id}${extra.clientQuery || ''}`,
+  });
   if (tab === 'trends') return head + trendsView(esc, v) + `<section class="card"><h2>AI-referral traffic by AI tool</h2>${outcomesTable(esc, v)}</section>`;
   return head + `<section class="card"><h2>PR placements</h2>
   ${d.pr.length ? `<div class="scroll"><table class="tbl stack"><thead><tr><th>Publication</th><th>Title</th><th>Date</th><th>Status</th><th>Article</th></tr></thead><tbody>${prRows}</tbody></table></div>` : '<p class="muted">No placements yet.</p>'}</section>
@@ -293,12 +297,39 @@ async function viewDashboard(req, env, sess, url) {
   if (sess.role === 'admin') adminBar = `<div class="admin-bar">Admin view of <b>${esc(client.name)}</b>'s dashboard (what the client sees). <a href="${BASE}/admin/clients/${client.id}">Manage this client →</a></div>`;
   const d = await clientData(env, client.id);
   const v = await loadV2(env, client.id);
+  v.onsite = await loadOnsite(env, client.id);
   const rawTab = url.searchParams.get('tab');
   const base = sess.role === 'admin' ? `${BASE}/dashboard/?client=${client.id}` : `${BASE}/dashboard/`;
   if (rawTab === 'overview' || rawTab === 'worklog') return redirect(`${base}${base.includes('?') ? '&' : '?'}tab=progress`);
-  const tab = ['progress', 'trends', 'pr'].includes(rawTab) ? rawTab : 'progress';
+  const tab = ['progress', 'onsite', 'trends', 'pr'].includes(rawTab) ? rawTab : 'progress';
   v.period = (url.searchParams.get('p') || '').slice(0, 12);
-  return html(page(client.name, dashboardBody(client, d, v, tab, base), sess, { demo: client.is_demo, adminBar }));
+  const sort = url.searchParams.get('sort');
+  v.onsiteSort = ['priority', 'added', 'status'].includes(sort) ? sort : 'priority';
+  const flash = url.searchParams.get('m') ? url.searchParams.get('m').slice(0, 200) : '';
+  return html(page(client.name, dashboardBody(client, d, v, tab, base, {
+    csrf: csrfField(sess), clientQuery: sess.role === 'admin' ? `?client=${client.id}` : '',
+  }), sess, { demo: client.is_demo, adminBar, flash }));
+}
+
+async function postOnsiteStatus(req, env, sess, url, id) {
+  const form = await req.formData();
+  if (!(await checkCsrf(req, sess, form))) return html(page('Error', '<section class="card"><h1>Session check failed</h1><p>Please go back, reload the page and try again.</p></section>', sess), 403);
+  let cid;
+  if (sess.role === 'admin') {
+    const q = url.searchParams.get('client');
+    if (!/^\d+$/.test(q || '')) return forbidden();
+    cid = Number(q);
+  } else cid = sess.client_id;
+  const status = String(form.get('status') || '');
+  const sortIn = String(form.get('sort') || '');
+  const sort = ['priority', 'added', 'status'].includes(sortIn) ? sortIn : 'priority';
+  const base = sess.role === 'admin' ? `${BASE}/dashboard/?client=${cid}` : `${BASE}/dashboard/`;
+  const dest = (msg) => redirect(`${base}${base.includes('?') ? '&' : '?'}tab=onsite&sort=${sort}&m=${encodeURIComponent(msg)}`);
+  const r = await clientOnsiteStatus(env, cid, Number(id), status);
+  if (r.missing) return notFound();
+  if (r.error) return dest(`Error: ${r.error}`);
+  if (r.from !== r.to) await audit(env, sess, 'onsite_status', `${cid}:${id}:${r.from}->${r.to}`);
+  return dest(r.from === r.to ? 'Status unchanged.' : `Marked ${r.to.toLowerCase()}.`);
 }
 
 async function downloadReport(req, env, sess, id) {
@@ -342,6 +373,7 @@ async function adminClient(req, env, sess, cid, flash) {
   if (!client) return notFound();
   const d = await clientData(env, client.id);
   const v2 = await loadV2(env, client.id);
+  v2.onsite = await loadOnsite(env, client.id);
   const users = (await env.PORTAL_DB.prepare('SELECT id, email, name, active, last_login FROM users WHERE client_id = ? ORDER BY email').bind(client.id).all()).results || [];
   const C = csrfField(sess), P = `${BASE}/admin/clients/${client.id}`;
   const userRows = users.map((u) => `<tr><td data-l="Email">${esc(u.email)}</td><td data-l="Name">${esc(u.name)}</td>
@@ -398,6 +430,7 @@ async function adminClient(req, env, sess, cid, flash) {
     <div style="grid-column:span 2"><label>CSV columns: publication, title, date, url, status</label><input type="file" name="file" accept=".csv,text/csv" required></div><div><button>Import</button></div></form></details>
    <div class="scroll"><table class="tbl"><tbody>${prRows || '<tr><td class="muted">No placements yet.</td></tr>'}</tbody></table></div></section>
 
+  ${adminOnsiteSection(esc, C, P, v2.onsite)}
   ${adminV2Sections(esc, C, P, v2, env, new URL(req.url).searchParams.get('snap'))}
   <section class="card"><h2>Reports</h2><form method="post" action="${P}/reports" enctype="multipart/form-data" class="grid">${C}
     <div style="grid-column:span 2"><label>File (PDF, XLSX, DOCX, PPTX, CSV, PNG, JPG, ZIP; max 25 MB)</label><input type="file" name="file" required></div><div><button>Upload</button></div></form>
@@ -502,6 +535,10 @@ async function adminPost(req, env, sess, parts) {
     await db.prepare('UPDATE pr_placements SET publication=?, title=?, pub_date=?, url=?, status=? WHERE id = ? AND client_id = ?').bind(...v, Number(sub), cid).run();
     return flashTo(P, 'Placement saved.');
   }
+  if (kind === 'onsite') {
+    const r = await adminOnsitePost(env, sess, cid, sub, form, { P, flashTo, safeUrl, audit });
+    return r || notFound();
+  }
   if (['worklog', 'outcomes', 'ga4', 'snapshots', 'sp'].includes(kind)) {
     const r = await adminV2Post(env, sess, cid, kind, sub, form, { P, flashTo, parseCSV, safeUrl, audit }, parts);
     return r || notFound();
@@ -547,6 +584,8 @@ export async function handlePortal(request, env) {
     const flash = url.searchParams.get('m') ? url.searchParams.get('m').slice(0, 200) : '';
     if (path === '/') return redirect(sess.role === 'admin' ? `${BASE}/admin/` : `${BASE}/dashboard/`);
     if (path === '/dashboard' && m !== 'POST') return await viewDashboard(request, env, sess, url);
+    let om = path.match(/^\/dashboard\/onsite\/(\d+)$/);
+    if (om && m === 'POST') return await postOnsiteStatus(request, env, sess, url, om[1]);
     let mm = path.match(/^\/reports\/(\d+)\/download$/);
     if (mm && m !== 'POST') return await downloadReport(request, env, sess, mm[1]);
     if (path === '/admin' || path.startsWith('/admin/')) {
