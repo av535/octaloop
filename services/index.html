@@ -1132,6 +1132,7 @@
     e.preventDefault();
     const form = e.target;
     const btn = form.querySelector('.submit-btn');
+    const lead = (window.OctaloopLeadSource && window.OctaloopLeadSource.fill(form)) || {};
     const data = new FormData(form);
     const body = {
       formType: "gtmForm",
@@ -1143,6 +1144,21 @@
       service: data.get('service'),
       budget: data.get('budget'),
       message: data.get('message'),
+
+      utm_source: lead.utm_source || '',
+      utm_medium: lead.utm_medium || '',
+      utm_campaign: lead.utm_campaign || '',
+      utm_term: lead.utm_term || '',
+      utm_content: lead.utm_content || '',
+      referrer: lead.referrer || 'direct',
+      landing_page: lead.landing_page || '',
+      first_seen: lead.first_seen || '',
+      submit_page: lead.submit_page || window.location.href,
+      last_utm_source: lead.last_utm_source || '',
+      last_utm_medium: lead.last_utm_medium || '',
+      last_utm_campaign: lead.last_utm_campaign || '',
+      last_utm_term: lead.last_utm_term || '',
+      last_utm_content: lead.last_utm_content || '',
     };
 
     btn.disabled = true;
@@ -1206,5 +1222,6 @@
     <p>Your message has been submitted successfully.</p>
   </div>
 </div>
+<script src="/assets/js/lead-source.js" defer></script>
 </body>
 </html>
