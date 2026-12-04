@@ -1239,6 +1239,19 @@ footer {
 .events-page .timeline-element.is-active .timeline-circle {
   background: #ffb000;
 }
+.events-page .timeline-element.is-empty .timeline-date {
+  color: #737373;
+}
+.events-page .timeline-element.is-empty .timeline-circle {
+  border-color: #5c5c5c;
+  background: transparent;
+  cursor: default;
+  pointer-events: none;
+  opacity: 1;
+}
+.events-page .timeline-element.is-empty .timeline-line {
+  background-color: #5c5c5c;
+}
 .events-page .timeline-date {
   white-space: nowrap;
 }
@@ -1654,32 +1667,42 @@ footer {
     });
   }
 
-  function timelineLabel(el, visible) {
-    var base = el.getAttribute("data-label") || el.getAttribute("data-year");
-    var year = el.getAttribute("data-year");
-    var series = {};
-    visible.forEach(function (v) {
-      if (v.getAttribute("data-year") === year) series[v.getAttribute("data-series")] = true;
-    });
-    if (Object.keys(series).length > 1) {
-      var tags = { ibt: "IBT", mm: "MM", meetup: "Meetup" };
-      return base + " · " + (tags[el.getAttribute("data-series")] || "");
-    }
-    return base;
-  }
+  var TIMELINE_START = 2016;
+  var TIMELINE_END = 2027;
 
   function renderTimeline(visible, highlightId) {
     var root = document.getElementById("event-timeline");
     if (!root) return;
     root.innerHTML = "";
+    var highlight = highlightId ? document.getElementById(highlightId) : null;
+    var highlightYear = highlight ? highlight.getAttribute("data-year") : "";
+    var byYear = {};
     visible.forEach(function (el) {
+      var year = el.getAttribute("data-year");
+      if (!byYear[year]) byYear[year] = [];
+      byYear[year].push(el);
+    });
+
+    for (var year = TIMELINE_END; year >= TIMELINE_START; year--) {
+      var key = String(year);
+      var cards = byYear[key] || [];
+      var hasCards = cards.length > 0;
+      var target = null;
+      if (hasCards) {
+        target = cards[0];
+        for (var c = 0; c < cards.length; c++) {
+          if (cards[c].id === highlightId) target = cards[c];
+        }
+      }
+      var isCurrent = hasCards && key === highlightYear;
       var item = document.createElement("div");
-      item.className = "timeline-element" + (el.id === highlightId ? " is-active" : "");
-      item.setAttribute("data-event-id", el.id);
+      item.className = "timeline-element" + (isCurrent ? " is-active" : "") + (hasCards ? "" : " is-empty");
+      item.setAttribute("data-year", key);
+      if (target) item.setAttribute("data-event-id", target.id);
 
       var date = document.createElement("p");
       date.className = "timeline-date";
-      date.textContent = timelineLabel(el, visible);
+      date.textContent = key;
 
       var col = document.createElement("div");
       col.className = "d-flex flex-column align-items-center";
@@ -1690,21 +1713,29 @@ footer {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "timeline-circle";
-      var heading = el.querySelector(".ev-h");
-      var name = heading ? heading.textContent.trim() : "Event";
-      btn.setAttribute("aria-label", name);
-      btn.title = name;
-      if (el.id === highlightId) btn.setAttribute("aria-current", "true");
-      btn.addEventListener("click", function () {
-        showEvent(currentSeq, el.id, true);
-      });
+      if (hasCards) {
+        var heading = target.querySelector(".ev-h");
+        var name = heading ? heading.textContent.trim() : key;
+        btn.setAttribute("aria-label", cards.length > 1 ? key + ", " + cards.length + " events" : name);
+        btn.title = name;
+        btn.setAttribute("aria-disabled", "false");
+        if (isCurrent) btn.setAttribute("aria-current", "true");
+        btn.addEventListener("click", (function (id) {
+          return function () { showEvent(currentSeq, id, true); };
+        })(target.id));
+      } else {
+        btn.disabled = true;
+        btn.setAttribute("aria-disabled", "true");
+        btn.setAttribute("aria-label", key + ", no event");
+        btn.title = key;
+      }
 
       col.appendChild(line);
       col.appendChild(btn);
       item.appendChild(date);
       item.appendChild(col);
       root.appendChild(item);
-    });
+    }
 
     var active = root.querySelector(".is-active");
     if (active && root.scrollWidth > root.clientWidth) {
