@@ -2,6 +2,8 @@
 
 > Octaloop is an India-based marketing agency for B2B tech and SaaS, fintech, AI and Web3 brands: AEO (answer engine optimisation), PR, paid ads and events. Octaloop also runs India Blockchain Tour and Metamorphosis.
 
+AI search, answer and training crawlers are welcome; see [robots.txt](https://octaloop.com/robots.txt).
+
 ## Services
 - [AEO](https://octaloop.com/aeo/): Getting brands named and cited in ChatGPT, Perplexity, Gemini and Google AI Overviews.
 - [Pricing](https://octaloop.com/pricing/): All prices in USD: free AI-visibility snapshot, $750 audit, $3,000 pilot, retainers from $3,500/mo, PR from $400 per placement.
