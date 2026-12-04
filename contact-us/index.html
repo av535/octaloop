@@ -306,6 +306,14 @@ html :where(.is-position-sticky){
 	<link href="https://fonts.googleapis.com/css2?family=Prata:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 	<link rel="stylesheet" href="../assets/css/owl.carousel.min.css"/>
 
+	<!-- GA4 (G-RS8JQ4EFNP). Page views stay on GTM; this tag sends generate_lead. -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-RS8JQ4EFNP"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-RS8JQ4EFNP', { send_page_view: false });
+	</script>
 	<!-- Added GTM ID:GTM-545PXFSX - 12/11/2025 -->
 	<!-- Google Tag Manager -->
 	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -314,7 +322,7 @@ html :where(.is-position-sticky){
 	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 	})(window,document,'script','dataLayer','GTM-545PXFSX');</script>
 	<!-- End Google Tag Manager -->
-<style>.seo-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.write-to-us{color:#fff;padding:20px 0}.write-to-us .write-label{font-size:1.2rem;font-weight:600;margin-bottom:12px;color:#e8a838}.write-to-us p{font-size:1rem;margin-bottom:8px;color:#ccc}.write-to-us a{color:#e8a838;text-decoration:none}.write-to-us a:hover{text-decoration:underline}</style><script type="application/ld+json" data-seo-ld>{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://octaloop.com/#organization", "name": "Octaloop", "url": "https://octaloop.com/", "logo": "https://octaloop.com/assets/images/wp-content/themes/octaloop/assets/images/Logo.png", "founder": {"@type": "Person", "name": "Anupam Varshney"}, "sameAs": ["https://www.linkedin.com/company/octaloop/"]}, {"@type": "ContactPage", "url": "https://octaloop.com/contact-us/", "name": "Contact Octaloop", "mainEntity": {"@id": "https://octaloop.com/#organization"}}, {"@type": "Organization", "@id": "https://octaloop.com/#organization", "email": "contact@octaloop.com"}]}</script>
+<style>.seo-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.write-to-us{color:#fff;padding:20px 0}.write-to-us .write-label{font-size:1.2rem;font-weight:600;margin-bottom:12px;color:#e8a838}.write-to-us p{font-size:1rem;margin-bottom:8px;color:#ccc}.write-to-us a{color:#e8a838;text-decoration:none}.write-to-us a:hover{text-decoration:underline}</style><script type="application/ld+json" data-seo-ld>{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://octaloop.com/#organization", "name": "Octaloop", "url": "https://octaloop.com/", "logo": "https://octaloop.com/assets/images/wp-content/themes/octaloop/assets/images/Logo.png", "founder": {"@type": "Person", "name": "Anupam Varshney"}, "sameAs": ["https://www.linkedin.com/company/octaloop/"]}, {"@type": "ContactPage", "url": "https://octaloop.com/contact-us/", "name": "Contact Octaloop", "dateModified": "2026-12-04", "mainEntity": {"@id": "https://octaloop.com/#organization"}}, {"@type": "Organization", "@id": "https://octaloop.com/#organization", "email": "contact@octaloop.com"}]}</script>
 </head>
 <body>
 	<!-- Added GTM No Script ID:GTM-545PXFSX - 12/11/2025 -->
@@ -616,6 +624,20 @@ html :where(.is-position-sticky){
           <option value="100k+">$100k+</option>
         </select>
         <textarea name="message" placeholder="Tell us about your goals, timeline, and any context that would help us prepare for the conversation..."></textarea>
+        <input type="hidden" name="utm_source" value="">
+        <input type="hidden" name="utm_medium" value="">
+        <input type="hidden" name="utm_campaign" value="">
+        <input type="hidden" name="utm_term" value="">
+        <input type="hidden" name="utm_content" value="">
+        <input type="hidden" name="referrer" value="">
+        <input type="hidden" name="landing_page" value="">
+        <input type="hidden" name="first_seen" value="">
+        <input type="hidden" name="submit_page" value="">
+        <input type="hidden" name="last_utm_source" value="">
+        <input type="hidden" name="last_utm_medium" value="">
+        <input type="hidden" name="last_utm_campaign" value="">
+        <input type="hidden" name="last_utm_term" value="">
+        <input type="hidden" name="last_utm_content" value="">
         <button type="submit" class="submit-btn">Send message <i class="fa fa-arrow-right" style="font-size:0.85em; margin-left:4px;"></i></button>
       </form>
     </div>
@@ -635,6 +657,7 @@ html :where(.is-position-sticky){
     e.preventDefault();
     const form = e.target;
     const btn = form.querySelector('.submit-btn');
+    const lead = (window.OctaloopLeadSource && window.OctaloopLeadSource.fill(form)) || {};
     const data = new FormData(form);
     const body = {
       formType: "gtmForm",
@@ -646,6 +669,21 @@ html :where(.is-position-sticky){
       service: data.get('service'),
       budget: data.get('budget'),
       message: data.get('message'),
+
+      utm_source: lead.utm_source || '',
+      utm_medium: lead.utm_medium || '',
+      utm_campaign: lead.utm_campaign || '',
+      utm_term: lead.utm_term || '',
+      utm_content: lead.utm_content || '',
+      referrer: lead.referrer || 'direct',
+      landing_page: lead.landing_page || '',
+      first_seen: lead.first_seen || '',
+      submit_page: lead.submit_page || window.location.href,
+      last_utm_source: lead.last_utm_source || '',
+      last_utm_medium: lead.last_utm_medium || '',
+      last_utm_campaign: lead.last_utm_campaign || '',
+      last_utm_term: lead.last_utm_term || '',
+      last_utm_content: lead.last_utm_content || '',
     };
 
     btn.disabled = true;
@@ -690,6 +728,10 @@ html :where(.is-position-sticky){
       // Show popup
       const popup = document.getElementById("successPopup");
       popup.classList.add("show");
+      // One generate_lead when the success popup shows. body has no PII in the event.
+      if (window.OctaloopLeadSource && typeof window.OctaloopLeadSource.trackGenerateLead === 'function') {
+        window.OctaloopLeadSource.trackGenerateLead(body);
+      }
 
       // Reset form
       form.reset();
@@ -794,6 +836,7 @@ window.addEventListener('load', function() {
 });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/lead-source.js" defer></script>
 </body>
 </html>
 <!-- *´¨)
