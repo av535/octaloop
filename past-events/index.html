@@ -1669,6 +1669,36 @@ footer {
 
   var TIMELINE_START = 2016;
   var TIMELINE_END = 2027;
+  // Explicit active ranges. A year can be active even when this tab has no card for it.
+  var TIMELINE_RANGES = {
+    0: [2016, 2027],
+    1: [2020, 2027],
+    2: [2022, 2027],
+    3: [2016, 2027]
+  };
+
+  function yearIsActive(seq, year) {
+    var range = TIMELINE_RANGES[seq] || TIMELINE_RANGES[0];
+    return year >= range[0] && year <= range[1];
+  }
+
+  function nearestCard(byYear, year) {
+    var best = null;
+    var bestDist = Infinity;
+    var bestYear = -1;
+    Object.keys(byYear).forEach(function (k) {
+      var cards = byYear[k];
+      if (!cards || !cards.length) return;
+      var y = parseInt(k, 10);
+      var dist = Math.abs(y - year);
+      if (dist < bestDist || (dist === bestDist && y > bestYear)) {
+        bestDist = dist;
+        bestYear = y;
+        best = cards[0];
+      }
+    });
+    return best;
+  }
 
   function renderTimeline(visible, highlightId) {
     var root = document.getElementById("event-timeline");
@@ -1687,6 +1717,7 @@ footer {
       var key = String(year);
       var cards = byYear[key] || [];
       var hasCards = cards.length > 0;
+      var activeYear = yearIsActive(currentSeq, year);
       var target = null;
       if (hasCards) {
         target = cards[0];
@@ -1694,9 +1725,9 @@ footer {
           if (cards[c].id === highlightId) target = cards[c];
         }
       }
-      var isCurrent = hasCards && key === highlightYear;
+      var isCurrent = activeYear && hasCards && key === highlightYear;
       var item = document.createElement("div");
-      item.className = "timeline-element" + (isCurrent ? " is-active" : "") + (hasCards ? "" : " is-empty");
+      item.className = "timeline-element" + (isCurrent ? " is-active" : "") + (activeYear ? "" : " is-empty");
       item.setAttribute("data-year", key);
       if (target) item.setAttribute("data-event-id", target.id);
 
@@ -1713,16 +1744,27 @@ footer {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "timeline-circle";
-      if (hasCards) {
-        var heading = target.querySelector(".ev-h");
-        var name = heading ? heading.textContent.trim() : key;
-        btn.setAttribute("aria-label", cards.length > 1 ? key + ", " + cards.length + " events" : name);
-        btn.title = name;
+      if (activeYear) {
+        var name = key;
+        if (target) {
+          var heading = target.querySelector(".ev-h");
+          if (heading && heading.textContent) name = heading.textContent.trim();
+        }
+        btn.setAttribute("aria-label", hasCards ? (cards.length > 1 ? key + ", " + cards.length + " events" : name) : key);
+        btn.title = hasCards ? name : key;
         btn.setAttribute("aria-disabled", "false");
         if (isCurrent) btn.setAttribute("aria-current", "true");
-        btn.addEventListener("click", (function (id) {
-          return function () { showEvent(currentSeq, id, true); };
-        })(target.id));
+        btn.addEventListener("click", (function (id, fallbackYear) {
+          return function () {
+            var dest = id;
+            if (!dest) {
+              var near = nearestCard(byYear, fallbackYear);
+              dest = near ? near.id : "";
+            }
+            if (!dest) return;
+            showEvent(currentSeq, dest, true);
+          };
+        })(target ? target.id : "", year));
       } else {
         btn.disabled = true;
         btn.setAttribute("aria-disabled", "true");
