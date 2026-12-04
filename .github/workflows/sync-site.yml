@@ -18,7 +18,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Sync all HTML files to _site/
+      - name: Sync HTML, robots.txt, and sitemap.xml to _site/
         run: |
           find . -name "*.html" \
             -not -path "./_site/*" \
@@ -31,6 +31,12 @@ jobs:
             mkdir -p "$(dirname "$dest")"
             cp "$f" "$dest"
             echo "Synced: $f → $dest"
+          done
+          for f in robots.txt sitemap.xml; do
+            if [ -f "$f" ]; then
+              cp "$f" "_site/$f"
+              echo "Synced: $f → _site/$f"
+            fi
           done
 
       - name: Commit and push if anything changed
