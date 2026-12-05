@@ -27,12 +27,6 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
-    <link rel="stylesheet" type="text/css"
-        href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
     <style id="wp-img-auto-sizes-contain-inline-css" type="text/css">
         img:is([sizes=auto i], [sizes^="auto," i]) {
             contain-intrinsic-size: 3000px 1500px
@@ -1063,9 +1057,6 @@
         rel="stylesheet" media="print" onload="this.media='all'">
     <link href="https://fonts.googleapis.com/css2?family=Prata:wght@400;500;600;700;900&amp;display=swap"
         rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="/assets/css/owl.carousel.min.css" />
-    <link rel="stylesheet" href="/assets/css/slick.min.css" />
-    <link rel="stylesheet" href="/assets/css/slick-theme.min.css" />
 
     <!-- Added GTM ID:GTM-545PXFSX - 12/11/2025 -->
     <!-- Google Tag Manager -->
@@ -1342,7 +1333,7 @@
                 <div class="nav-logo">
                     <a href="/" class="logo">
                         <img alt="octaloop" src="/assets/images/wp-content/themes/octaloop/assets/images/Logo.png"
-                            width="150" height="40">
+                            width="150" height="40" decoding="async">
                     </a>
                 </div>
                 <div class="">
@@ -1610,7 +1601,7 @@
                 <div class="col-11 section-1 col-lg-4 col-md-4">
                     <a href="/" class="logo">
                         <img alt="octaloop" src="/assets/images/wp-content/themes/octaloop/assets/images/Logo-white.png"
-                            loading="lazy" width="150" height="40">
+                            loading="lazy" width="150" height="40" decoding="async">
                         <!-- <img alt="octaloop" src="https://assets.octaloop.com/homepage/Octaloop-Logo-dark.png" loading="lazy" width="150" height="40"> -->
                     </a>
                 </div>
@@ -1702,8 +1693,6 @@
 
         </div>
     </footer>
-    <script src="/assets/js/slick.min.js"></script>
-    <script src="/assets/js/owl.carousel.min.js"></script>
     <script type="text/javascript">
         if (document.cookie.indexOf("accepted_cookies=") < 0) {
             $(".popupModal").removeClass("d-none").addClass("d-block");
@@ -1728,81 +1717,7 @@
             "block" === o.style.display ? (o.style.display = "none") : (o.style.display = "block");
         }
     </script>
-    <script type="text/javascript">
-        (function () {
-            "use strict";
-
-            var carousels = function () {
-                $(".testimonials-carousel").owlCarousel({
-                    loop: true,
-                    items: 1,
-                    autoplay: true,
-                    autoplayTimeout: 5000,
-                    autoplayHoverPause: true,
-                    nav: true,
-                    dots: true,
-                    navText: ["&#8592;", "&#8594;"],
-                    margin: 0,
-                });
-
-                $(".owl-carousel1").owlCarousel({
-                    loop: true,
-                    center: true,
-                    margin: 0,
-                    responsiveClass: true,
-                    nav: false,
-                    responsive: {
-                        0: {
-                            items: 1,
-                            nav: false
-                        },
-                        680: {
-                            items: 1,
-                            nav: false,
-                            loop: false
-                        },
-                        1000: {
-                            items: 1,
-                            nav: true
-                        }
-                    }
-                });
-
-
-
-                $(".blogs-carousel").owlCarousel({
-                    items: 1,
-                    autoplay: false,
-                    touchDrag: false,
-                    mouseDrag: false,
-                    dots: true,
-                    dotsData: true,
-                    dotsContainer: '#dots',
-                    // nav: true,
-                    dotsEach: true,
-                    navText: ["&#8592;", "&#8594;"]
-                });
-
-                $('#dots .item').click(function () {
-                    $('#dots .item').removeClass('active');
-                    $('#dots .item').trigger('to.owl.carousel', [$(this).index(), 1000]);
-                });
-                $('#dots .item.item1').click(function () {
-                    $('#dots .item.item1').addClass('active');
-                });
-                $('#dots .item.item2').click(function () {
-                    $('#dots .item.item2').addClass('active');
-                });
-                $('#dots .item.item3').click(function () {
-                    $('#dots .item.item3').addClass('active');
-                });
-            };
-
-            (function ($) {
-                carousels();
-            })(jQuery);
-        })();
-    </script>
+    
 
     <noscript>
     </noscript>
@@ -1814,24 +1729,7 @@
             if (v && window.innerWidth > 768) { v.setAttribute('preload', 'auto'); v.play && v.play().catch(function () { }); }
         });
     </script>
-    <script>
-        window.addEventListener('load', function () {
-            $(".customer-logos").not('.slick-initialized').slick({
-                slidesToShow: 4,
-                slidesToScroll: 1,
-                autoplay: true,
-                autoplaySpeed: 1500,
-                arrows: true,
-                dots: false,
-                pauseOnHover: true,
-                responsive: [
-                    { breakpoint: 992, settings: { slidesToShow: 3 } },
-                    { breakpoint: 768, settings: { slidesToShow: 2 } },
-                    { breakpoint: 576, settings: { slidesToShow: 1 } },
-                ],
-            });
-        });
-    </script>
+    
     <script>
         (function () {
             var done = false;
@@ -1863,52 +1761,7 @@
     </script>
 
     <!-- testimonial -->
-    <script>
-        $(document).ready(function () {
-            $('.testimonial-slider').slick({
-                infinite: true,
-                slidesToShow: 3,
-                slidesToScroll: 1,
-                adaptiveHeight: false,
-                autoplay: true,
-                autoplaySpeed: 3000,
-                arrows: false,
-                dots: false,
-                responsive: [
-                    {
-                        breakpoint: 1024,
-                        settings: {
-                            slidesToShow: 2,
-                        }
-                    },
-                    {
-                        breakpoint: 768,
-                        settings: {
-                            slidesToShow: 1,
-                        }
-                    }
-                ]
-            });
-        });
-
-
-
-
-        $('.customer-logos').not('.slick-initialized').slick({
-    slidesToShow: 4,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 1500,
-    arrows: true,
-    // Add these two lines exactly as shown:
-    prevArrow: '<button type="button" class="slick-prev custom-arrow"><i class="fa fa-arrow-left"></i></button>',
-    nextArrow: '<button type="button" class="slick-next custom-arrow"><i class="fa fa-arrow-right"></i></button>',
-    responsive: [
-        { breakpoint: 768, settings: { slidesToShow: 4 } },
-        { breakpoint: 520, settings: { slidesToShow: 3 } }
-    ]
-});
-    </script>
+    
 
 
 <!-- New Testimonial Design -->
