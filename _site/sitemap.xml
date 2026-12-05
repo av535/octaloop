@@ -47,7 +47,17 @@
   </url>
   <url>
     <loc>https://octaloop.com/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://octaloop.com/blog/track-ai-referral-traffic-ga4/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://octaloop.com/blog/how-to-get-sponsors-for-a-conference/</loc>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
