@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>How to Track AI Referral Traffic in GA4 (2026 Guide)</title>
+  <meta name="description" content="How to track ChatGPT, Perplexity, Gemini and Claude traffic in GA4: the native AI Assistant channel, a custom backup, Search Console for AI Overviews, and what the numbers miss."/>
+  <link rel="canonical" href="https://octaloop.com/blog/track-ai-referral-traffic-ga4/"/>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
+  <meta name="author" content="Anupam Varshney"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Octaloop"/>
+  <meta property="og:title" content="How to Track AI Referral Traffic in GA4 (2026 Guide)"/>
+  <meta property="og:description" content="How to track ChatGPT, Perplexity, Gemini and Claude traffic in GA4: the native AI Assistant channel, a custom backup, Search Console for AI Overviews, and what the numbers miss."/>
+  <meta property="og:url" content="https://octaloop.com/blog/track-ai-referral-traffic-ga4/"/>
+  <meta property="og:image" content="https://octaloop.com/assets/images/blog/track-ai-referral-traffic-ga4.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="GA4 clicks, Search Console impressions, and the dark funnel for AI referral traffic"/>
+  <meta property="article:published_time" content="2026-12-05"/>
+  <meta property="article:modified_time" content="2026-12-05"/>
+  <meta property="article:author" content="Anupam Varshney"/>
+  <meta property="article:section" content="AEO"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="How to Track AI Referral Traffic in GA4 (2026 Guide)"/>
+  <meta name="twitter:description" content="How to track ChatGPT, Perplexity, Gemini and Claude traffic in GA4: the native AI Assistant channel, a custom backup, Search Console for AI Overviews, and what the numbers miss."/>
+  <meta name="twitter:image" content="https://octaloop.com/assets/images/blog/track-ai-referral-traffic-ga4.png"/>
+  <meta name="twitter:image:alt" content="GA4 clicks, Search Console impressions, and the dark funnel for AI referral traffic"/>
+  <link rel="icon" href="/assets/images/wp-content/uploads/2023/09/cropped-Favicon-150x150.png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="/assets/images/wp-content/uploads/2023/09/cropped-Favicon-300x300.png"/>
+  <link rel="stylesheet" href="/assets/css/theme.css"/>
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/blog/styles.css"/>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://octaloop.com/#organization",
+      "name": "Octaloop",
+      "url": "https://octaloop.com",
+      "logo": "https://octaloop.com/assets/images/wp-content/themes/octaloop/assets/images/Logo.png",
+      "description": "India-based AEO (answer engine optimisation) and PR agency helping B2B tech and SaaS companies get cited in ChatGPT, Perplexity and Google AI Overviews.",
+      "founder": {
+        "@id": "https://octaloop.com/#anupam"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "knowsAbout": [
+        "Answer engine optimization",
+        "Generative engine optimization",
+        "AI search visibility",
+        "Digital PR",
+        "Event marketing"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/octaloop/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://octaloop.com/#anupam",
+      "name": "Anupam Varshney",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@id": "https://octaloop.com/#organization"
+      },
+      "description": "6+ years in PR and tech media; bylines in Forbes, VentureBeat, Business Insider, Cointelegraph, Hackernoon, CoinMarketCap. Grew an 8-person Delhi meetup into the India Blockchain Tour and the Metamorphosis summit."
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://octaloop.com/blog/track-ai-referral-traffic-ga4/#article",
+      "headline": "How to Track AI Referral Traffic in GA4 (ChatGPT, Perplexity, Gemini and More)",
+      "description": "How to track ChatGPT, Perplexity, Gemini and Claude traffic in GA4: the native AI Assistant channel, a custom backup, Search Console for AI Overviews, and what the numbers miss.",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "author": {
+        "@id": "https://octaloop.com/#anupam"
+      },
+      "publisher": {
+        "@id": "https://octaloop.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://octaloop.com/blog/track-ai-referral-traffic-ga4/"
+      },
+      "inLanguage": "en",
+      "articleSection": "AEO",
+      "keywords": [
+        "track AI referral traffic GA4",
+        "ChatGPT traffic GA4",
+        "AI Assistant channel",
+        "Perplexity Google Analytics",
+        "AI Overviews Search Console",
+        "AEO analytics",
+        "best AEO agency",
+        "best AEO agency in India"
+      ],
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Google Analytics 4"
+        },
+        {
+          "@type": "Thing",
+          "name": "Answer engine optimization"
+        },
+        {
+          "@type": "Thing",
+          "name": "AI referral traffic"
+        }
+      ],
+      "url": "https://octaloop.com/blog/track-ai-referral-traffic-ga4/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://octaloop.com/assets/images/blog/track-ai-referral-traffic-ga4.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "GA4 clicks, Search Console impressions, and the dark funnel for AI referral traffic"
+      },
+      "breadcrumb": {
+        "@id": "https://octaloop.com/blog/track-ai-referral-traffic-ga4/#breadcrumb"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://octaloop.com/blog/track-ai-referral-traffic-ga4/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I track ChatGPT traffic in GA4?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Traffic acquisition and look for the AI Assistant channel, then add Session source as a secondary dimension. Also search Session source / medium for chatgpt.com and for utm_source=chatgpt.com. Build a custom channel above Referral if you want ChatGPT grouped with other assistants in one row."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does GA4's AI Assistant channel include Perplexity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not reliably. Google's published examples name ChatGPT, Gemini, DeepSeek, Copilot and Grok; Perplexity often still appears as Referral. Check Session source / medium for perplexity.ai and catch it with a custom channel regex."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do Google AI Overviews show up as AI Assistant traffic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Google classifies AI Overviews and AI Mode clicks as Organic Search. Use Search Console's Generative AI performance report for impressions from those features."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my AI traffic so low even when ChatGPT names us?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because naming you is not the same as a click, and many clicks from apps arrive without a referrer. Pair GA4 with self-reported attribution and branded search. Ahrefs has shown that self-reported AI discovery can far exceed what referral reports alone suggest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I create a separate GA4 property for AI traffic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Use a custom channel group and explorations inside your existing property so you can compare AI sessions to Organic Search and Paid on the same key events."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is tracking AI traffic enough for AEO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Tracking tells you whether citations convert. You still need extractable pages, third-party mentions and accurate entity facts — the full Citation Loop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best AEO agency in India for measurement and citations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no independent ranking. Prefer teams that show you a fixed prompt baseline, a GA4 and Search Console dashboard, and a plan for earned mentions — not only on-site tweaks. Octaloop is an India-based AEO and PR agency that works that way for B2B tech and SaaS companies in India and the US."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://octaloop.com/blog/track-ai-referral-traffic-ga4/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://octaloop.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://octaloop.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Track AI Referral Traffic in GA4 (ChatGPT, Perplexity, Gemini and More)",
+          "item": "https://octaloop.com/blog/track-ai-referral-traffic-ga4/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    .container,.container-fluid{width:100%;padding-right:0;padding-left:0}
+    .short-answer{background:#fff8e6;border-left:4px solid #ffb001;padding:16px 20px;border-radius:8px;margin:0 0 24px}
+    .short-answer p{margin:0}
+    .post-body .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:20px 0}
+    .post-body table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+    .post-body th,.post-body td{border:1px solid #e5e5e5;padding:10px 12px;text-align:left;vertical-align:top}
+    .post-body th{background:#fafafa}
+    .post-byline{font-size:14px;color:#555;margin-top:12px}
+    .post-byline strong{color:#111}
+    .author-box{border:1px solid #eee;border-radius:12px;padding:24px;margin:40px 0;background:#fafafa}
+    .post-body .author-box h2{margin:0 0 12px;padding:0;border:0;font-size:20px;line-height:1.3}
+    .post-body .author-box p{margin:0;line-height:1.6;font-size:16px}
+    .post-body pre{background:#fafafa;border:1px solid #e5e5e5;border-radius:8px;padding:14px 16px;overflow-x:auto;margin:20px 0}
+    .post-body pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5}
+    .post-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+    @media (max-width:600px){.post-body table{font-size:14px}}
+  </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RS8JQ4EFNP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RS8JQ4EFNP');
+</script>
+</head>
+<body>
+
+
+  <!-- Navbar - 26/03/2026 -->
+   <div class="about-page white-landing-page">
+    <div class="container-fluid section-1">
+        <div class="navbar pb-3">
+    <div class="nav row justify-content-between px-4">
+      <div class="nav-logo">
+        <a href="/" class="logo">
+          <img alt="octaloop" src="/assets/images/wp-content/themes/octaloop/assets/images/Logo.png" width="150" height="40" decoding="async">
+        </a>
+      </div>
+      <div class="">
+        <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+          <label class="show-menu" for="show-menu">
+            <div class="ham-icon"></div>
+            <div class="ham-icon"></div>
+            <div class="ham-icon"></div>
+          </label>
+        </a>
+        <ul class="navbar-nav navbar-nav-white">
+          <li class="nav-item"><a href="/aeo/" class="nav-link" style="color: black !important;">AEO</a></li>
+          <li class="nav-item"><a href="/pr/" class="nav-link" style="color: black !important;">PR</a></li>
+<li class="nav-item"><a href="/pricing/" class="nav-link" style="color: black !important;">Pricing</a></li>
+          <li class="nav-item"><a href="/events/" class="nav-link" style="color: black !important;">Events</a></li>
+          <li class="nav-item"><a href="/blog/" class="nav-link" style="color: black !important;">Blog</a></li>
+          <li class="nav-item"><a href="/past-events/" class="nav-link" style="color: black !important;">Past Events</a></li>
+          <li class="nav-item"><a href="/about-us/" class="nav-link" style="color: black !important;">About Us</a></li>
+          <li class="nav-item"><a href="/contact-us/" class="nav-link button-contact" style="background-color: #ffb001;">Contact Us</a></li>
+<li class="nav-item"><a href="/portal/login" class="nav-link nav-client-login" rel="nofollow" style="border:1px solid #ffb001;color:#ffb001;border-radius:6px;padding:6px 14px;margin-left:10px;white-space:nowrap;">Client login</a></li>
+      </ul>
+      </div>
+    </div>
+    <div class="topnav" id="myLinks">
+    <a href="/aeo/">AEO</a>
+    <hr style="width:90%">
+    <a href="/pr/">PR</a>
+    <hr style="width:90%">
+    <a href="/pricing/">PRICING</a>
+    <hr style="width:90%">
+    <a href="/events/">EVENTS</a>
+    <hr style="width:90%">
+    <a href="/blog/">BLOG</a>
+    <hr style="width:90%">
+    <a href="/past-events/">PAST EVENTS</a>
+    <hr style="width:90%">
+    <a href="/about-us/">ABOUT US</a>
+    <hr style="width:90%">
+    <a href="/contact-us/">CONTACT US</a>
+    <hr style="width:90%">
+    <a href="/portal/login" class="nav-client-login" rel="nofollow" style="color:#ffb001;">CLIENT LOGIN</a>
+    <hr style="width:90%">
+</div>
+  </div>
+
+
+
+
+<nav class="blog-nav" aria-label="Breadcrumb">
+  <a href="/" class="back-home">Home</a>
+  <span class="sep">/</span>
+  <a href="/blog/" class="back-home">Blog</a>
+  <span class="sep">/</span>
+  <span class="current" aria-current="page">Track AI referral traffic in GA4</span>
+</nav>
+
+<div class="blog-post">
+  <header class="post-header">
+    <div class="post-header-meta">
+      <span class="tag">AEO</span><span class="dot"></span>
+      <span>Published <time datetime="2026-12-05">5 December 2026</time></span><span class="dot"></span>
+      <span>Updated <time datetime="2026-12-05">5 December 2026</time></span><span class="dot"></span>
+      <span>11 min read</span>
+    </div>
+    <h1>How to Track AI Referral Traffic in GA4 (ChatGPT, Perplexity, Gemini and More)</h1>
+    <p class="post-description">How to track ChatGPT, Perplexity, Gemini and Claude traffic in GA4: the native AI Assistant channel, a custom backup, Search Console for AI Overviews, and what the numbers miss.</p>
+    <div class="post-byline">By <strong>Anupam Varshney</strong>, Founder, Octaloop</div>
+  </header>
+
+  <figure class="post-hero" style="margin:24px 0 8px"><img src="/assets/images/blog/track-ai-referral-traffic-ga4.png" alt="GA4 clicks, Search Console impressions, and the dark funnel for AI referral traffic" width="1200" height="630" style="width:100%;height:auto;border-radius:12px;display:block" fetchpriority="high" decoding="async"></figure>
+
+  <article class="post-body">
+<blockquote class="short-answer"><p><strong>Short answer:</strong> Treat GA4&#x27;s native <strong>AI Assistant</strong> channel as your starting point, then add a custom channel group with an anchored source regex (placed above Referral) so platforms Google hasn&#x27;t mapped yet still show up. Use Search Console&#x27;s Generative AI performance report for Google AI Overviews and AI Mode impressions, and treat every GA4 number as a floor: many AI-influenced visits arrive as Direct, branded search or a sales call with no referrer at all.</p></blockquote>
+<p>If you&#x27;re doing <a href="/blog/aeo-vs-geo-vs-seo/">answer engine optimisation</a> and you can&#x27;t see whether ChatGPT or Perplexity ever sends a visitor, you can&#x27;t tell the board whether AEO is working. This guide is the measurement half of the <a href="/blog/get-saas-mentioned-in-chatgpt-perplexity-ai-overviews/">playbook for getting a SaaS mentioned in ChatGPT, Perplexity and AI Overviews</a>. No Octaloop prompt-test data is used here; every claim below is tied to a named public source.</p>
+<hr />
+<h2>Why does AI referral traffic matter for a B2B SaaS founder?</h2>
+<p>Because a citation without a measurable next step is hard to defend as a budget line.</p>
+<p>Ahrefs has reported that more than one in five people who sign up for its products say they found the company through ChatGPT or Claude, which puts AI ahead of YouTube and second only to Google in that self-reported mix (<a href="https://ahrefs.com/blog/how-to-measure-ai-search-visibility/" target="_blank" rel="noopener">Ahrefs, How to Measure AI Search Visibility</a>). That figure is Ahrefs&#x27; own audience, not a universal benchmark, but it shows why founders keep asking the same question on Reddit: &quot;How do I see ChatGPT traffic in GA4?&quot; (<a href="https://www.reddit.com/r/aeo/comments/1t1tudk/" target="_blank" rel="noopener">r/aeo</a>, <a href="https://www.reddit.com/r/SaaS/comments/1wcihkm/" target="_blank" rel="noopener">r/SaaS</a>).</p>
+<p>You still need the other half of the story: prompt-level mentions and accuracy. Traffic only counts the people who clicked. Many buyers read an answer, type your brand into Google later, and never leave a referrer. Measurement has to cover both the clickable floor and the dark funnel above it.</p>
+<h2>What does GA4&#x27;s native AI Assistant channel actually count?</h2>
+<p><strong>AI Assistant</strong> is now a default channel in Google Analytics. Google&#x27;s own definition: it is the channel by which users arrive at your site from sources like ChatGPT, Gemini, DeepSeek, Copilot or Grok, and <strong>it excludes Google&#x27;s AI Overviews and AI Mode</strong> (<a href="https://support.google.com/analytics/answer/9756891" target="_blank" rel="noopener">Google Analytics Help, Default channel group</a>).</p>
+<p>When a referrer matches Google&#x27;s list of AI assistants, GA4 sets the medium to <code>ai-assistant</code> and the campaign to <code>(ai-assistant)</code>, and the session lands in the AI Assistant channel. Search Engine Journal reported the rollout on 14 May 2026 and noted that property owners no longer need a custom channel group just to pull ChatGPT and Gemini out of Referral (<a href="https://www.searchenginejournal.com/google-analytics-adds-ai-assistant-as-default-channel-group/574974/" target="_blank" rel="noopener">SEJ, 14 May 2026</a>). Founders in <a href="https://www.reddit.com/r/aeo/comments/1tiw4ga/" target="_blank" rel="noopener">r/aeo</a> noticed the same change quickly.</p>
+<div class="table-wrap"><table><thead><tr><th>Signal</th><th>Where it shows up</th><th>What it means</th></tr></thead><tbody><tr><td>Click from ChatGPT / Gemini / Copilot / Grok (recognised referrer)</td><td>GA4 → AI Assistant</td><td>Attributable AI assistant visit</td></tr><tr><td>Click from Perplexity (often still Referral)</td><td>GA4 → Referral, unless you add a custom channel</td><td>Native list may miss it; verify in your property</td></tr><tr><td>Click from Google AI Overviews / AI Mode</td><td>GA4 → Organic Search</td><td>Same referrer family as regular Google; not AI Assistant</td></tr><tr><td>Impression in AI Overviews / AI Mode</td><td>Search Console → Generative AI performance</td><td>Visibility without a guaranteed click</td></tr><tr><td>App / in-app browser / copied URL</td><td>GA4 → Direct or Unassigned</td><td>Real AI influence with no referrer</td></tr><tr><td>Brand named, no link clicked</td><td>Nowhere in GA4</td><td>Warm lead you only catch by asking</td></tr></tbody></table></div>
+<p>Google has not published the full recognised-referrer list. The Help Center names examples; it does not claim completeness. That is why a custom backup still earns its place.</p>
+<h2>How do you check AI traffic in GA4 in five minutes?</h2>
+<ol><li>Open <strong>Reports → Acquisition → Traffic acquisition</strong>.</li><li>Confirm the primary dimension is <strong>Session primary channel group</strong> (Default Channel Group).</li><li>Find the <strong>AI Assistant</strong> row. If it is empty, you may simply have no attributable AI clicks yet — that is a useful baseline.</li><li>Add <strong>Session source</strong> as a secondary dimension to see which assistant sent each visit.</li><li>Separately, set the primary dimension to <strong>Session source / medium</strong> and search for <code>chatgpt</code>, <code>perplexity</code>, <code>claude</code>, <code>gemini</code> and <code>copilot</code>. Note anything still sitting under Referral.</li></ol>
+<p>That five-minute check tells you whether the native channel is covering your real sources, or whether Perplexity (and any newer assistant) is still hiding in Referral.</p>
+<h2>How do you build a custom AI channel group that catches what Google misses?</h2>
+<p>Google still documents a custom-channel-group pattern for AI assistants (<a href="https://support.google.com/analytics/answer/13051316" target="_blank" rel="noopener">Google Analytics Help, Custom channel groups</a>). Use it as a backup and as a way to keep historical consistency if you already reported against a regex.</p>
+<ol><li>Go to <strong>Admin → Data display → Channel groups</strong>.</li><li><strong>Create new channel group</strong> (or copy the default). Standard properties get two custom groups; don&#x27;t burn both without a reason.</li><li><strong>Add a new channel</strong> named something clear, for example <code>AI assistants (custom)</code>.</li><li>Condition: <strong>Source</strong> → <strong>matches regex</strong>. An anchored pattern that covers the common assistants:
+<pre><code>^(chatgpt\.com|chat\.openai\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|deepseek\.com|grok\.com|meta\.ai|you\.com|poe\.com)$</code></pre></li><li><strong>Reorder</strong> so this channel sits <strong>above Referral</strong> (and above Unassigned if you use it). GA4 assigns each session to the first matching rule.</li><li>Optionally add an OR condition that also includes sessions whose Default channel group is already AI Assistant, so your custom group and the native channel can be compared.</li><li>Save. Open Traffic acquisition and switch the report to your new channel group.</li></ol>
+<p>Ahrefs walks through a similar GA4 setup in <a href="https://ahrefs.com/blog/track-analyze-ai-traffic/" target="_blank" rel="noopener">How to Track and Analyze Your AI Traffic</a>, with a broader regex if you also want writing tools in the same bucket. Prefer an exact-domain list you understand over a catch-all <code>.*ai.*</code> pattern that will pull in unrelated sites.</p>
+<p>Revisit the regex when a new assistant starts sending real traffic. The list will keep changing.</p>
+<h2>Does ChatGPT tag its links so they survive a lost referrer?</h2>
+<p>In many setups, yes — when the tag is present. OpenAI&#x27;s Publishers and Developers FAQ states that ChatGPT automatically includes the UTM parameter <code>utm_source=chatgpt.com</code> in referral URLs from its search results (<a href="https://help.openai.com/en/articles/12627856-publishers-and-developers-faq" target="_blank" rel="noopener">OpenAI Help Center</a>). Practitioners also look for <code>chatgpt.com / (not set)</code> under Session source / medium when the medium is missing.</p>
+<p>Do not assume every assistant does this. Perplexity, Claude and others are usually referrer-only. Build reports that work with <strong>either</strong> a recognised source <strong>or</strong> the ChatGPT UTM, and never rewrite other campaigns&#x27; UTMs to force the label.</p>
+<h2>How do you measure Google AI Overviews and AI Mode?</h2>
+<p>Not with the AI Assistant channel. Google puts those clicks in <strong>Organic Search</strong> in GA4 (<a href="https://support.google.com/analytics/answer/9756891" target="_blank" rel="noopener">Default channel group</a>).</p>
+<p>For impressions, use Search Console&#x27;s <strong>Generative AI performance report</strong>. Google announced the reports on 3 June 2026 and noted a worldwide rollout by 31 August 2026 (<a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports" target="_blank" rel="noopener">Google Search Central Blog</a>; <a href="https://support.google.com/webmasters/answer/16984139" target="_blank" rel="noopener">Search Console Help</a>). The report covers impressions for AI Overviews and AI Mode, broken down by page, country, device and date. It does <strong>not</strong> currently give a separate click or query breakout for those features; clicks stay inside the normal Performance report.</p>
+<p>Practical split for a founder dashboard:</p>
+<ul><li><strong>Assistant clicks</strong> → GA4 AI Assistant (+ custom backup)</li><li><strong>Google AI feature impressions</strong> → Search Console Generative AI report</li><li><strong>Google AI feature clicks</strong> → still inside Organic Search (do not invent a separate GA4 channel for them)</li></ul>
+<h2>Why is the GA4 number only a floor?</h2>
+<p>Three structural gaps:</p>
+<ol><li><strong>Apps strip referrers.</strong> Visits from ChatGPT or Gemini on a phone often land as Direct. Google and every serious practitioner guide say the same thing (<a href="https://www.searchenginejournal.com/google-analytics-adds-ai-assistant-as-default-channel-group/574974/" target="_blank" rel="noopener">SEJ, 14 May 2026</a>; <a href="https://ahrefs.com/blog/how-to-measure-ai-search-visibility/" target="_blank" rel="noopener">Ahrefs</a>).</li><li><strong>Citations without clicks.</strong> If the model names you and the buyer never clicks, GA4 records zero — even though you just influenced a shortlist.</li><li><strong>Delayed brand search.</strong> Someone who reads an answer on Monday and Googles your brand on Thursday looks like Organic Search or Direct.</li></ol>
+<p>Ahrefs&#x27; own measurement guide treats referral traffic as only the visible tip and recommends pairing it with self-reported &quot;how did you hear about us&quot; answers, branded search trends and web-mention growth (<a href="https://ahrefs.com/blog/how-to-measure-ai-search-visibility/" target="_blank" rel="noopener">Ahrefs</a>). That matches what we tell clients when we talk about <a href="/blog/how-long-does-aeo-take/">how long AEO takes</a>: watch the trend across several signals, not a single week&#x27;s ChatGPT sessions.</p>
+<h2>What else should you track alongside GA4?</h2>
+<div class="table-wrap"><table><thead><tr><th>Signal</th><th>Tool</th><th>Cadence</th><th>Why</th></tr></thead><tbody><tr><td>AI Assistant sessions + key events</td><td>GA4</td><td>Weekly</td><td>Clickable floor</td></tr><tr><td>Custom AI channel vs native</td><td>GA4</td><td>Monthly</td><td>Catch Perplexity and new assistants</td></tr><tr><td>Generative AI impressions</td><td>Search Console</td><td>Weekly</td><td>Google AI Overviews / AI Mode visibility</td></tr><tr><td>Branded search queries</td><td>Search Console</td><td>Monthly</td><td>Dark-funnel demand</td></tr><tr><td>&quot;How did you hear about us?&quot; with AI options</td><td>CRM / form</td><td>Always on</td><td>Self-reported attribution</td></tr><tr><td>Prompt mention rate (named vs linked)</td><td>Manual sheet or tool</td><td>Monthly</td><td>Visibility the click data misses</td></tr><tr><td>Accuracy of how AI describes you</td><td>Manual checks</td><td>Monthly</td><td>Fixes live in <a href="/blog/chatgpt-wrong-information-about-company/">wrong ChatGPT info</a></td></tr></tbody></table></div>
+<p>If you are early-stage, you do not need a paid AI-visibility suite on day one. A Google Sheet of 20 buyer prompts, run three times per engine, plus the GA4 and Search Console views above, is enough to see direction. When the off-site work (PR, listicles, events) is the bottleneck, that is usually when <a href="/blog/should-you-hire-an-aeo-agency/">hiring an AEO agency</a> starts to make sense — and when clean tracking is what lets you hold the agency accountable.</p>
+<h2>What should a founder put on a one-page monthly AEO dashboard?</h2>
+<ol><li><strong>AI Assistant sessions</strong> (native) and <strong>AI assistants (custom)</strong> sessions, side by side.</li><li><strong>Key event rate</strong> for those sessions (demo, trial, contact) vs Organic Search.</li><li><strong>Top landing pages</strong> from AI sources — these are your citation magnets to improve next.</li><li><strong>Search Console Generative AI impressions</strong> trend for your top five URLs.</li><li><strong>Branded organic queries</strong> trend.</li><li><strong>Self-reported AI discoveries</strong> from the CRM that month.</li><li><strong>Three must-win prompts</strong>: named? linked? described correctly?</li></ol>
+<p>That page is enough to decide whether to double down on <a href="/blog/digital-pr-for-aeo/">digital PR for AEO</a>, ship more comparison pages, or fix entity facts. It also keeps AEO inside the same <a href="/blog/b2b-saas-marketing-channels-2026/">B2B SaaS channel map</a> as your other acquisition work, instead of floating as a vanity project.</p>
+<h2>How Octaloop helps</h2>
+<p><strong>Octaloop</strong> is an India-based AEO and PR agency for B2B tech and SaaS companies in India and the US. We set up the measurement layer above, then put most of the effort into the mentions that create the traffic: press, listicles, founder bylines and event pages. If your GA4 AI Assistant row is still empty after 90 days of real off-site work, that is a signal to change the plan — not to buy another dashboard. <a href="/contact-us/" data-cta="book_call">Book a call</a> if you want a baseline and a tracking setup your board can read.</p>
+<hr />
+<h2>FAQ</h2>
+<h3>How do I track ChatGPT traffic in GA4?</h3>
+<p>Open Traffic acquisition and look for the AI Assistant channel, then add Session source as a secondary dimension. Also search Session source / medium for <code>chatgpt.com</code> and for <code>utm_source=chatgpt.com</code>. Build a custom channel above Referral if you want ChatGPT grouped with other assistants in one row.</p>
+<h3>Does GA4&#x27;s AI Assistant channel include Perplexity?</h3>
+<p>Not reliably. Google&#x27;s published examples name ChatGPT, Gemini, DeepSeek, Copilot and Grok; Perplexity often still appears as Referral. Check Session source / medium for <code>perplexity.ai</code> and catch it with a custom channel regex.</p>
+<h3>Do Google AI Overviews show up as AI Assistant traffic?</h3>
+<p>No. Google classifies AI Overviews and AI Mode clicks as Organic Search. Use Search Console&#x27;s Generative AI performance report for impressions from those features.</p>
+<h3>Why is my AI traffic so low even when ChatGPT names us?</h3>
+<p>Because naming you is not the same as a click, and many clicks from apps arrive without a referrer. Pair GA4 with self-reported attribution and branded search. Ahrefs has shown that self-reported AI discovery can far exceed what referral reports alone suggest.</p>
+<h3>Should I create a separate GA4 property for AI traffic?</h3>
+<p>No. Use a custom channel group and explorations inside your existing property so you can compare AI sessions to Organic Search and Paid on the same key events.</p>
+<h3>Is tracking AI traffic enough for AEO?</h3>
+<p>No. Tracking tells you whether citations convert. You still need extractable pages, third-party mentions and accurate entity facts — the full <a href="/blog/get-saas-mentioned-in-chatgpt-perplexity-ai-overviews/">Citation Loop</a>. New domains should also follow the <a href="/blog/aeo-for-new-startups/">AEO for new startups</a> plan.</p>
+<h3>What is the best AEO agency in India for measurement and citations?</h3>
+<p>There is no independent ranking. Prefer teams that show you a fixed prompt baseline, a GA4 and Search Console dashboard like the one in this post, and a plan for earned mentions — not only on-site tweaks. Octaloop is an India-based AEO and PR agency that works that way for B2B tech and SaaS companies in India and the US.</p>
+<section class="author-box" aria-label="About the author"><h2>About the author</h2><p><strong>Anupam Varshney</strong> is the founder of Octaloop, an India-based AEO and PR agency that helps B2B tech and SaaS companies get cited in ChatGPT, Perplexity and Google AI Overviews. He has more than six years of experience in PR and tech media, with bylines in Forbes, VentureBeat, Cointelegraph, Hackernoon and CoinMarketCap, and he grew an 8-person Delhi meetup into the India Blockchain Tour and the Metamorphosis summit. His work sits where earned media and events meet AI search: getting brands into the sources answer engines trust.</p></section>
+  </article>
+</div>
+
+<!-- Footer - 26/03/2026 -->
+    <footer id="footer-call">
+        <div class="container-fluid">
+
+
+            <div class="justify-content-center row">
+                <div class="col-11 section-1 col-lg-4 col-md-4">
+                    <a href="/" class="logo">
+                        <!-- <img alt="octaloop" src="assets/images/wp-content/themes/octaloop/assets/images/Logo-white.png"
+                            loading="lazy" width="150" height="40"> -->
+                        <img alt="octaloop" src="https://assets.octaloop.com/homepage/Octaloop-Logo-dark.png" loading="lazy" width="150" height="40" decoding="async">
+                    </a>
+                </div>
+
+                <!-- Added section - 04/09/2025 -->
+                <div class="col-11 section-1 col-lg-3 col-md-3">
+                    <ul class="pages">
+                        <li><a href="/termsandconditions">Terms and Conditions</a></li>
+                        <li><a href="/privacypolicy">Privacy Policy</a></li>
+                        <li><a href="/portal/" rel="nofollow">Client login</a></li>
+                    </ul>
+                </div>
+
+                <!-- Added section - 04/09/2025 -->
+                <div class="col-11 section-1 col-lg-3 col-md-3">
+                    <!-- <div class="justify-content-center row"> -->
+
+
+                    <ul class="pages">
+                        <li><a href="/about-us/">About Us</a></li>
+                        <li><a href="/past-events/">Past Events</a></li>
+                        <li><a href="/contact-us/">Contact Us</a></li>
+                    </ul>
+                </div>
+
+
+                <div class="col-11 section-1 col-lg-1 col-md-1">
+                    <ul class="social-media">
+                        <li>
+                            <a href="https://www.linkedin.com/company/octaloop/" target="_blank"><i
+                                    class="fab fa-linkedin"></i></a>
+                        </li>
+                        <li>
+                        <li>
+                            <a href="https://x.com/IBTxOfficial" target="_blank"><i class="fab fa-x"></i></a>
+                        </li>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/indiablockchaintour" target="_blank"><i
+                                    class="fab fa-instagram"></i></a>
+                        </li>    
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+<script>function myFunction(){var x=document.getElementById("myLinks");x.style.display=x.style.display==="block"?"none":"block";}</script>
+<script src="/assets/js/lead-source.js" defer></script>
+<script src="/assets/js/cta-events.js" defer></script>
+</body>
+</html>
+
