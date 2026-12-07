@@ -18,6 +18,20 @@ AI search, answer and training crawlers are welcome; see [robots.txt](https://oc
 - [Past events](https://octaloop.com/past-events/): India Blockchain Tour and Metamorphosis cards for every year from 2022 through 2026, and community meetups since the July 2016 Delhi Bitcoin meetup.
 - [Contact](https://octaloop.com/contact-us/)
 
+## Homepage FAQ
+Visible questions and answers on [the homepage](https://octaloop.com/#faq).
+
+- **What is AEO, and how is it different from SEO?** AEO gets your brand named inside answers from ChatGPT, Perplexity, Gemini and Google AI Overviews. SEO gets your pages ranked in search results so people click through. Octaloop treats SEO as the entry ticket for Google's AI features, and ranking alone does not decide most of what ChatGPT cites. AEO adds answer-first pages, schema and earned placements on the sites those tools already cite.
+- **What does Octaloop do?** Octaloop is an India-based marketing agency for B2B tech and SaaS, fintech, AI and Web3 brands: AEO (answer engine optimisation), PR, paid ads and events. One team runs all four, so the story stays the same from an AI answer to a placement to an event. Placements are what we promise. AI citations are not guaranteed.
+- **Who is Octaloop for?** It is for B2B SaaS, fintech, AI and Web3 companies that want to be named when buyers ask an AI tool for a shortlist. Local businesses can use a separate plan built around calls and leads, starting with a $300 local audit. Prices on the pricing page are in USD for US clients. Companies based in India can ask for India pricing.
+- **How long until we see results?** The pilot runs 2 weeks, and its 2 placements are published within 30 days. We then run a before-and-after report on the same prompts we measured at the start. AI answers change often and differ by engine, so we do not promise a date when you will be cited.
+- **How much does Octaloop cost?** For US clients, in USD, the AI-visibility snapshot is free, the audit is $750, and the 2-week pilot is $3,000. The audit is credited toward the pilot if you start within 30 days. Retainers are $3,500 a month (Starter) and $4,500 a month (Growth); Authority is custom, with a 3-month minimum then month to month. PR on its own is pay-per-placement: $400 niche, $900 trade or business, $2,500 top tier, billed only when published.
+- **What is the free AI-visibility snapshot?** It is a free look at where you show up today, before you spend anything. We ask ChatGPT, Perplexity, Gemini and Google's AI Overviews 10 questions your buyers ask, and show who gets named instead of you. You get screenshots and a one-page summary with a short video walkthrough.
+- **Do you guarantee AI citations?** No. Nobody controls what ChatGPT, Perplexity, Gemini or Google's AI Overviews say. We secure the deliverables we control: placements, pages and prompt tracking. If a pilot does not secure its 2 committed placements, we refund 25% or keep working free until it does.
+- **How do you report progress?** The client portal shows your Day 0 baseline, a work log of everything we did, and week-by-week progress on placements, pages and the prompts we track. You can see what moved without having to ask.
+- **Where is the team based?** The team is based in New Delhi, India (India Standard Time). Octaloop works with clients in India and the United States. The site does not publish office hours or a standing overlap with US time zones.
+- **How do I start?** Start with the free snapshot, or book a call. The first call has no commitment, and a retainer does not start on its own. After the snapshot you can choose the $750 audit and the $3,000 pilot if you want to go further.
+
 ## Compare
 - [Octaloop alternatives](https://octaloop.com/octaloop-alternatives/): SEO agency, PR agency, in-house and events-only options set next to Octaloop's published services and prices.
 - [Octaloop vs an SEO agency](https://octaloop.com/octaloop-vs-seo-agency/): What a typical SEO agency is hired to do, and what Octaloop does instead: AEO, PR, paid ads and events, with placements promised and AI citations not guaranteed.
