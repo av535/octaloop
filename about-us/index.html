@@ -505,10 +505,12 @@ html :where(.is-position-sticky){
     .poty-about .poty-steps span{border:1px solid rgba(255,176,1,.4);border-radius:999px;padding:8px 16px;font-size:13px;color:#fff}
     .poty-about .poty-steps b{color:#ffb001;margin-right:6px}
     .poty-about .poty-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .poty-about .poty-card-lead{grid-column:1 / -1}
+    .poty-about .poty-card-lead .poty-photo{flex:0 0 280px}
     .poty-about .poty-card{display:flex;gap:20px;align-items:stretch;background:#111;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;transition:transform .2s,border-color .2s}
     .poty-about .poty-card:hover{transform:translateY(-4px);border-color:#ffb001}
     .poty-about .poty-photo{flex:0 0 42%;background:linear-gradient(160deg,#ffb001 0%,#3a2a00 100%)}
-    .poty-about .poty-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .poty-about .poty-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
     .poty-about .poty-body{padding:24px 20px 24px 0;display:flex;flex-direction:column}
     .poty-about .poty-year{font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1;color:#ffb001}
     .poty-about .poty-name{font-size:24px;margin:6px 0 4px;color:#fff}
@@ -521,9 +523,19 @@ html :where(.is-position-sticky){
   <div class="poty-wrap">
     <div class="poty-eyebrow">India Blockchain Tour · Annual Recognition</div>
     <h2>Octaloop Person of the Year <span>in Web3</span></h2>
-    <p class="poty-intro">Every year at the final city of India Blockchain Tour, we ask our community one question: who did the most for Web3 this year? Not the most popular. The most consequential. We nominate, the room votes, and the community decides.</p>
-    <div class="poty-steps"><span><b>01</b>Octaloop nominates</span><span><b>02</b>Community votes live at IBT</span><span><b>03</b>Winner announced on stage</span></div>
+    <p class="poty-intro">Every year we ask our community one question: who did the most for Web3 this year? Not the most popular. The most consequential. We nominate, the community votes, and the community decides.</p>
+    <div class="poty-steps"><span><b>01</b>Octaloop nominates</span><span><b>02</b>Community votes</span><span><b>03</b>Winner is announced</span></div>
     <div class="poty-grid">
+        <a class="poty-card poty-card-lead" href="/person-of-the-year-2026/">
+          <div class="poty-photo"><img src="/assets/images/person-of-the-year/CZ2026.png" alt="Changpeng Zhao, Octaloop Person of the Year in Web3 2026" loading="lazy" decoding="async" width="600" height="800"></div>
+          <div class="poty-body">
+            <div class="poty-year">2026</div>
+            <h3 class="poty-name">Changpeng Zhao</h3>
+            <p class="poty-title">Announced 7 December 2026 by @IBTxOfficial</p>
+            <p class="poty-line">After Binance’s $6.3 billion hot-wallet heist, called for the industry to “use AI to prevent AI hacks” and for a shared security alliance. Chosen from a shortlist of twelve.</p>
+            <span class="poty-link">See the 2026 shortlist →</span>
+          </div>
+        </a>
         <a class="poty-card" href="/person-of-the-year-2025/">
           <div class="poty-photo"><img src="/assets/images/person-of-the-year/DonaldTrump.webp" alt="Donald Trump, Octaloop Person of the Year in Web3 2025" loading="lazy" decoding="async" width="285" height="240"></div>
           <div class="poty-body">
@@ -595,7 +607,7 @@ html :where(.is-position-sticky){
                     <li><a href="/about-us/">About Us</a></li>
                         <li><a href="/octaloop-alternatives/">Octaloop alternatives</a></li>
                     <li><a href="/events/">Events</a></li>
-                        <li><a href="/person-of-the-year-2025/">Person of the Year</a></li>
+                        <li><a href="/person-of-the-year-2026/">Person of the Year</a></li>
                     <li><a href="/contact-us/">Contact Us</a></li>
                     </ul>
                 </div>

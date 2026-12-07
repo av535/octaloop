@@ -62,4 +62,7 @@ Visible questions and answers on [the homepage](https://octaloop.com/#faq).
 
 ## About
 - [About Octaloop](https://octaloop.com/about-us/): Founded by Anupam Varshney. One-line descriptions for Octaloop, India Blockchain Tour and Metamorphosis.
+- [Person of the Year in Web3 2026](https://octaloop.com/person-of-the-year-2026/): Changpeng Zhao (CZ). Community votes came from the India Blockchain Tour Telegram group. Announced on X by @IBTxOfficial on 7 December 2026. Not the most popular. The most consequential.
+- [Person of the Year in Web3 2025](https://octaloop.com/person-of-the-year-2025/): Donald Trump.
+- [Person of the Year in Web3 2024](https://octaloop.com/person-of-the-year-2024/): Elon Musk.
 - [Blog](https://octaloop.com/blog/)
