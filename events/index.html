@@ -2402,7 +2402,13 @@
         <div class="container">
             <h2 class="title" style="color: #fff; margin: auto; text-align: center;">See What People Are Saying.</h2>
             <div class="container-testimonial">
-                    <div class="image-stack" id="imageStack"></div>
+                    <div class="image-stack" id="imageStack">
+                        <img src="/assets/images/assets-octaloop/vikasgupta.webp" alt="Vikas Gupta speaking on stage" class="active" decoding="async">
+                        <img src="/assets/images/assets-octaloop/tomasvaic.webp" alt="Tomas Vaic speaking into a microphone" decoding="async">
+                        <img src="/assets/images/assets-octaloop/jyotsnahirdyani.webp" alt="Jyotsna Hirdyani speaking into a microphone" decoding="async">
+                        <img src="/assets/images/assets-octaloop/gauravsharma.webp" alt="Gaurav Sharma speaking on stage" decoding="async">
+                        <img src="/assets/images/assets-octaloop/ajeetkhurana.webp" alt="Ajeet Khurana speaking into a microphone" decoding="async">
+                    </div>
 
                     <div class="text-section">
                         <h3 id="name" style="color: #fff;"></h3>
@@ -2733,18 +2739,9 @@
 
   let active = 0;
 
-  const imageStack = document.getElementById("imageStack");
   const nameEl = document.getElementById("name");
   const designationEl = document.getElementById("designation");
   const quoteEl = document.getElementById("quote");
-
-  // Create images
-  testimonials.forEach((t, i) => {
-    const img = document.createElement("img");
-    img.src = t.src;
-    if (i === 0) img.classList.add("active");
-    imageStack.appendChild(img);
-  });
 
   const images = document.querySelectorAll(".image-stack img");
 
