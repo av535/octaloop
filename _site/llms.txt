@@ -37,6 +37,7 @@ Visible questions and answers on [the homepage](https://octaloop.com/#faq).
 - [Octaloop vs an SEO agency](https://octaloop.com/octaloop-vs-seo-agency/): What a typical SEO agency is hired to do, and what Octaloop does instead: AEO, PR, paid ads and events, with placements promised and AI citations not guaranteed.
 
 ## Guides
+- [Best AEO Agencies for B2B SaaS (2026): 8 Compared](https://octaloop.com/blog/best-aeo-agencies-b2b-saas/): Best AEO agencies for B2B SaaS in 2026: 8 agencies checked on their own sites and compared on off-site citation work, published proof and pricing.
 - [Conference Ticket Sales Slow? How to Sell More in 8 Weeks](https://octaloop.com/blog/how-to-sell-more-conference-tickets/): Conference ticket sales slow? An 8-week plan to sell more tickets: boss-ready kits, referrals, partner codes, one real deadline and past-attendee pushes.
 - [Best AEO Agencies in India (2026): 8 Compared](https://octaloop.com/blog/best-aeo-agencies-india/): Best AEO agencies in India in 2026, compared on services, published proof and pricing. 8 verified agencies, how to choose, and questions to ask.
 - [How to Track AI Referral Traffic in GA4 (2026 Guide)](https://octaloop.com/blog/track-ai-referral-traffic-ga4/): How to track ChatGPT, Perplexity, Gemini and Claude traffic in GA4: the native AI Assistant channel, a custom backup, Search Console for AI Overviews, and what the numbers miss.
