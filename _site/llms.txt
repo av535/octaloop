@@ -37,6 +37,7 @@ Visible questions and answers on [the homepage](https://octaloop.com/#faq).
 - [Octaloop vs an SEO agency](https://octaloop.com/octaloop-vs-seo-agency/): What a typical SEO agency is hired to do, and what Octaloop does instead: AEO, PR, paid ads and events, with placements promised and AI citations not guaranteed.
 
 ## Guides
+- [How to Measure Community ROI for B2B SaaS (2026 Framework)](https://octaloop.com/blog/measure-community-roi-b2b/): Only 17% of community teams can confidently quantify their value. Measure B2B SaaS community ROI: one pillar, the right metrics, CRM tags, a monthly report.
 - [Best B2B PR Agencies in India (2026): 8 Compared](https://octaloop.com/blog/best-b2b-pr-agencies-india/): Best B2B PR agencies in India for 2026: 8 firms checked on their own sites and compared on tech fit, AI-search PR, retainer vs per-placement pricing.
 - [Best Conference Sponsorship Agencies (2026): 8 Compared](https://octaloop.com/blog/best-conference-sponsorship-agencies/): Best conference sponsorship agencies and sales partners in 2026: 8 firms checked on their own sites and compared on sales model, fit and published pricing.
 - [LinkedIn Ads vs Reddit Ads for B2B SaaS on a Small Budget (2026)](https://octaloop.com/blog/linkedin-vs-reddit-ads-b2b-saas/): Are LinkedIn ads worth it for B2B SaaS on a small budget? Compare LinkedIn, Reddit and Google Search CPC/CPL benchmarks, minimum test budgets and a DIY paid test plan.
