@@ -47,7 +47,12 @@
   </url>
   <url>
     <loc>https://octaloop.com/blog/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://octaloop.com/blog/best-aeo-agencies-for-startups/</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
