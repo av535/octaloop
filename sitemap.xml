@@ -47,7 +47,12 @@
   </url>
   <url>
     <loc>https://octaloop.com/blog/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://octaloop.com/blog/llms-txt-ai-crawlers-honest-take/</loc>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
