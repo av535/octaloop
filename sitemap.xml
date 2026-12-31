@@ -47,7 +47,12 @@
   </url>
   <url>
     <loc>https://octaloop.com/blog/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://octaloop.com/blog/best-pr-agencies-for-ai-startups/</loc>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
